@@ -1,0 +1,53 @@
+Abajo de la linea 63 del archivo header.php 
+echo '<a href="#" data-toggle="modal" data-target="#admin-account">'.$_SESSION['Admin-name'].'</a>'; 
+
+
+Abajo de la linea 95 del archivo login.php 
+<p class="message">Forgot your Password? <a href="#">Reset your password</a></p>
+
+
+Abajo de la linea 12 del archivo header.php
+<?php  
+  if (isset($_GET['error'])) {
+		if ($_GET['error'] == "wrongpasswordup") {
+			echo '	<script type="text/javascript">
+					 	setTimeout(function () {
+			                $(".up_info1").fadeIn(200);
+			                $(".up_info1").text("The password is wrong!!");
+			                $("#admin-account").modal("show");
+		              	}, 500);
+		              	setTimeout(function () {
+		                	$(".up_info1").fadeOut(1000);
+		              	}, 3000);
+					</script>';
+		}
+	} 
+	if (isset($_GET['success'])) {
+		if ($_GET['success'] == "updated") {
+			echo '	<script type="text/javascript">
+			 			setTimeout(function () {
+			                $(".up_info2").fadeIn(200);
+			                $(".up_info2").text("Your Account has been updated");
+              			}, 500);
+              			setTimeout(function () {
+                			$(".up_info2").fadeOut(1000);
+              			}, 3000);
+					</script>';
+		}
+	}
+	if (isset($_GET['login'])) {
+	    if ($_GET['login'] == "success") {
+	      echo '<script type="text/javascript">
+	              
+	              setTimeout(function () {
+	                $(".up_info2").fadeIn(200);
+	                $(".up_info2").text("You successfully logged in");
+	              }, 500);
+
+	              setTimeout(function () {
+	                $(".up_info2").fadeOut(1000);
+	              }, 4000);
+	            </script> ';
+	    }
+	  }
+?>
